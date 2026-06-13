@@ -44,13 +44,25 @@ python examples/benchmark_speed.py
 The IIK engine avoids complex matrix inversions (like the Jacobian pseudo-inverse) and instead treats inverse kinematics as an error-minimization problem using **Gradient Descent**.
 
 The arm is modeled using **absolute angles** relative to the global X-axis. For an arm with $N$ links of lengths $l_i$ and angles $\theta_i$, the end-effector position $(x, y)$ is:
-$$ x = \sum_{i=1}^{N} l_i \cos(\theta_i) $$
-$$ y = \sum_{i=1}^{N} l_i \sin(\theta_i) $$
+
+$$
+x = \sum_{i=1}^{N} l_i \cos(\theta_i)
+$$
+
+$$
+y = \sum_{i=1}^{N} l_i \sin(\theta_i)
+$$
 
 To reach a target $(x_{target}, y_{target})$, the Mean Squared Error (MSE) loss is minimized:
-$$ L = (x - x_{target})^2 + (y - y_{target})^2 $$
+
+$$
+L = (x - x_{target})^2 + (y - y_{target})^2
+$$
 
 By calculating the partial derivative of the loss $L$ with respect to each joint angle $\theta_j$, we get the gradient:
-$$ \frac{\partial L}{\partial \theta_j} = 2 l_j \Big[ (y - y_{target})\cos(\theta_j) - (x - x_{target})\sin(\theta_j) \Big] $$
+
+$$
+\frac{\partial L}{\partial \theta_j} = 2 l_j \Big[ (y - y_{target})\cos(\theta_j) - (x - x_{target})\sin(\theta_j) \Big]
+$$
 
 The engine iteratively updates each angle against this gradient by a defined learning rate to smoothly converge the end-effector to the target.
